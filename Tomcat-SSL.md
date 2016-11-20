@@ -13,7 +13,9 @@ We'll need to enable SSL on tomcat to properly support authentication, he's how 
 
 2. **Enable Tomcat SSL connector**
      * In your tomcat server.xml file (Tomcat6.0\conf\server.xml) there will be a block commented out that starts with `<Connector port="8443" protocol="HTTP/1.1"`, uncomment this.
-     * Add the parameter `keystore="password"` inside the Connected you just uncommented with the same password you create earlier.
+     * Add the parameters `keypass="password"` and `keystore="keystorename" inside the Connected you just uncommented with the same password you create earlier.
+     1. The keystore might not be in the path specified by tomcat. In this case, move your generated keystore to the path that tomcat is referencing.
+
 
 3. **Test it**
      * Add the https port to your Tomcat server, in intellij under `Run Configurations` just add `8443` to the `HTTPs port` field.
