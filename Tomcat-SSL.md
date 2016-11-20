@@ -3,9 +3,9 @@ We'll need to enable SSL on tomcat to properly support authentication, he's how 
 1. **Generate a keystore and new certificate**
      * CD into the bin directory of the JDK, type the command `keytool -genkey -alias tomcat -keyalg RSA`
      * IF `keytool command not found`, try 
-          1. move to java directory (where jre was installed on my server)
+          * move to java directory (where jre was installed on my server)
            `cd /path/to/jre/location`
-          2. create ssl certificate with keytool command
+          * create ssl certificate with keytool command
            `./keytool -genkey -alias [mypassword] -keyalg [RSA]`
      * You'll be prompted for a password, write it down so you remember it. 
      * You'll then be asked for a bunch of info, you can just hit enter to leave them blank.
@@ -14,7 +14,7 @@ We'll need to enable SSL on tomcat to properly support authentication, he's how 
 2. **Enable Tomcat SSL connector**
      * In your tomcat server.xml file (Tomcat6.0\conf\server.xml) there will be a block commented out that starts with `<Connector port="8443" protocol="HTTP/1.1"`, uncomment this.
      * Add the parameters `keypass="password"` and `keystore="keystorename" inside the Connected you just uncommented with the same password you create earlier.
-     1. The keystore might not be in the path specified by tomcat. In this case, move your generated keystore to the path that tomcat is referencing.
+          * The keystore might not be in the path specified by tomcat. In this case, move your generated keystore to the path that tomcat is referencing.
 
 
 3. **Test it**
