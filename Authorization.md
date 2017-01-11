@@ -1,4 +1,3 @@
-# Authorization
 1. A user is authenticated by entering a valid username and password as seen in the database table: `Employees`
 2. This REST call is made via `https://localhost:8443/Scheduler/rest/login`  
 a. The resource called is `ClockinResource.java` which follows the path `/login`  
